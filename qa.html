@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Q &amp; Q&A</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f3f7ff;
+      --card: #ffffff;
+      --accent: #4a6cf7;
+      --muted: #6b7280;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--accent);
+      color: white;
+      padding: 18px 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 22px auto;
+      width: 92%;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(34, 35, 58, 0.08);
+    }
+
+    /* left: list */
+    .questions-list h2 { margin: 0 0 10px 0; font-size: 16px; }
+    .qa-item {
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: background .15s, transform .08s;
+      border: 1px solid #efefef;
+    }
+    .qa-item:hover { background: #f6f8ff; transform: translateY(-1px); }
+    .qa-item small { display:block; color: var(--muted); margin-top:6px; font-size: 12px; }
+
+    /* right: chat / viewer */
+    .viewer { display:flex; flex-direction:column; height: 70vh; }
+    .answer-area {
+      flex: 1;
+      overflow: auto;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #f0f0f0;
+      background: linear-gradient(180deg,#fff,#fbfdff);
+    }
+    .answer-box {
+      max-width: 850px;
+      margin-bottom: 12px;
+    }
+    .question-title { font-weight:700; margin: 0 0 8px 0; }
+    .answer-text { margin: 0; color: #1f2937; line-height:1.5; }
+
+    /* chat input */
+    .chat-input {
+      margin-top: 12px;
+      display:flex;
+      gap: 8px;
+      align-items:center;
+    }
+    .chat-input input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e6e9f2;
+      font-size: 15px;
+    }
+    .chat-input button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .muted { color: var(--muted); font-size: 14px; margin-top:8px; }
+
+    /* mobile */
+    @media (max-width: 760px) {
+      .wrap { grid-template-columns: 1fr; }
+      .viewer { height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>Questions And Answers</header>
+
+  <main class="wrap">
+    <!-- LEFT: question list -->
+    <aside class="panel questions-list">
+      <h2>Generated Questions</h2>
+      <div id="list"></div>
+      <div class="muted">Click a question to show the answer. You can also type your question in the chat box.</div>
+    </aside>
+
+    <!-- RIGHT: viewer / chatbot -->
+    <section class="panel viewer">
+      <div id="answerArea" class="answer-area">
+        <div class="answer-box">
+          <p class="question-title">Welcome!</p>
+          <p class="answer-text">Type a question below or click a generated question on the left to see the answer.</p>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input id="userInput" type="text" placeholder="Ask a question (e.g. What is machine learning?)" />
+        <button id="askBtn">Ask</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Q&A bank (generated from your notes) ---
+    const qaList = [
+      { q: "What is Artificial Intelligence?", a: "Artificial Intelligence (AI) is a branch of computer science that enables machines to think, learn, and act like human beings by understanding patterns, languages, and making decisions." },
+      { q: "Who is known as the father of artificial intelligence?", a: "Alan Turing is considered the father of AI. His paper 'Computing Machinery and Intelligence' laid the foundation of artificial intelligence." },
+      { q: "What is the main objective of AI?", a: "The main objective of AI is to create machines that can mimic human intelligence—such as understanding, learning from experience, and problem-solving." },
+      { q: "What are the major fields under AI?", a: "The major areas are: Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, and Robotics." },
+      { q: "What is Machine Learning?", a: "Machine Learning is a technique that allows computers to learn automatically from data and improve their performance over time without being explicitly programmed." },
+      { q: "What is Deep Learning?", a: "Deep Learning is an advanced form of machine learning that uses neural networks with multiple layers to learn complex patterns from large data." },
+      { q: "What is Natural Language Processing (NLP)?", a: "NLP is a technology that enables computers to understand, interpret, and generate human languages like English or Hindi." },
+      { q: "What is Computer Vision?", a: "Computer Vision allows machines to understand and analyze images and videos (for example, facial recognition)." },
+      { q: "What are the types of AI based on capability?", a: "Based on capability: Narrow AI (performs specific tasks), General AI (performs any intellectual task like humans — theoretical), and Super AI (a future concept where machines surpass human intelligence)." },
+      { q: "What are Reactive Machines in AI?", a: "Reactive machines are the simplest type of AI that react only to the current situation and cannot use past data or memories." },
+      { q: "What is Limited Memory AI?", a: "Limited memory AI can use past experiences or data to make better decisions (for example, self-driving cars)." },
+      { q: "Mention two applications of AI in daily life.", a: "Voice assistants (Alexa, Siri) and recommendation systems (Netflix, YouTube, Amazon) are common applications of AI." },
+      { q: "How is AI used in education?", a: "AI helps create smart classrooms by generating notes, quizzes, analyzing student performance, and providing personalized learning." },
+      { q: "How is AI used in healthcare?", a: "AI helps diagnose diseases, analyze medical images, predict patient risks, and assist doctors." },
+      { q: "What are the advantages of AI?", a: "Advantages include high accuracy, 24×7 availability, fast decision making, and the ability to handle large amounts of data." },
+      { q: "What are the challenges of AI?", a: "Challenges include data privacy, bias in algorithms, job loss due to automation, and security risks." },
+      { q: "What is Theory of Mind AI?", a: "Theory of Mind AI is a future concept where AI understands human emotions and social behavior." },
+      { q: "What is Super AI?", a: "Super AI is a hypothetical future AI that will exceed human intelligence and capabilities in every field." }
+    ];
+
+    // --- render the left list ---
+    const listEl = document.getElementById('list');
+    qaList.forEach((item, idx) => {
+      const el = document.createElement('div');
+      el.className = 'qa-item';
+      el.innerHTML = `<strong>${idx+1}. ${item.q}</strong><small>Click to view answer</small>`;
+      el.addEventListener('click', () => showAnswer(item.q, item.a));
+      listEl.appendChild(el);
+    });
+
+    // --- show answer in viewer ---
+    const answerArea = document.getElementById('answerArea');
+    function showAnswer(question, answer) {
+      answerArea.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'answer-box';
+      box.innerHTML = `
+        <p class="question-title">${escapeHtml(question)}</p>
+        <p class="answer-text">${escapeHtml(answer)}</p>
+      `;
+      answerArea.appendChild(box);
+      // auto scroll to bottom
+      answerArea.scrollTop = answerArea.scrollHeight;
+    }
+
+    // --- basic matching algorithm for the chatbot ---
+    function findBestAnswer(userQ) {
+      const q = userQ.trim().toLowerCase();
+      if (!q) return null;
+
+      // exact match first
+      for (const item of qaList) {
+        if (item.q.toLowerCase() === q) return { score: 1.0, item };
+      }
+
+      // word-overlap score
+      const words = q.split(/\W+/).filter(Boolean);
+      if (words.length === 0) return null;
+
+      let best = null;
+      for (const item of qaList) {
+        const itemWords = item.q.toLowerCase().split(/\W+/).filter(Boolean);
+        let match = 0;
+        for (const w of words) {
+          if (itemWords.includes(w)) match++;
+        }
+        const score = match / Math.max(itemWords.length, words.length);
+        if (!best || score > best.score) best = { score, item };
+      }
+
+      return best;
+    }
+
+    // --- chat submit ---
+    const input = document.getElementById('userInput');
+    const askBtn = document.getElementById('askBtn');
+
+    function askQuestion() {
+      const text = input.value.trim();
+      if (!text) return;
+      // show user's question in the viewer
+      const userBox = document.createElement('div');
+      userBox.className = 'answer-box';
+      userBox.innerHTML = `<p class="question-title">You: ${escapeHtml(text)}</p>`;
+      answerArea.appendChild(userBox);
+
+      const match = findBestAnswer(text);
+      if (match && match.score > 0) {
+        // show matched answer
+        const ansBox = document.createElement('div');
+        ansBox.className = 'answer-box';
+        ansBox.innerHTML = `<p class="question-title">Answer:</p><p class="answer-text">${escapeHtml(match.item.a)}</p>`;
+        answerArea.appendChild(ansBox);
+      } else {
+        // no good match
+        const noBox = document.createElement('div');
+        noBox.className = 'answer-box';
+        noBox.innerHTML = `<p class="question-title">Answer:</p><p class="answer-text">Sorry, I don't have an exact answer. Here are some related questions you can try:</p>`;
+        answerArea.appendChild(noBox);
+
+        // show top 3 suggestions
+        const suggestions = qaList.slice(0,3);
+        suggestions.forEach(s => {
+          const sEl = document.createElement('div');
+          sEl.className = 'answer-box';
+          sEl.innerHTML = `<p class="question-title">${escapeHtml(s.q)}</p><p class="answer-text">${escapeHtml(s.a)}</p>`;
+          answerArea.appendChild(sEl);
+        });
+      }
+
+      // scroll and clear input
+      answerArea.scrollTop = answerArea.scrollHeight;
+      input.value = '';
+      input.focus();
+    }
+
+    askBtn.addEventListener('click', askQuestion);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') askQuestion(); });
+
+    // --- small helper to escape HTML ---
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>

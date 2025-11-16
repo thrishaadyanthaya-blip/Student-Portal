@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Quiz</h2>
+
+<form id="quizForm">
+
+    <!-- Q1 -->
+    <div class="question">
+        <p><b>1. What does AI stand for?</b></p>
+        <input type="radio" name="q1" value="correct"> Artificial Intelligence<br>
+        <input type="radio" name="q1" value="wrong"> Automatic Information<br>
+        <input type="radio" name="q1" value="wrong"> Advanced Interaction<br>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question">
+        <p><b>2. AI allows machines to:</b></p>
+        <input type="radio" name="q2" value="correct"> Think and learn like humans<br>
+        <input type="radio" name="q2" value="wrong"> Sleep like humans<br>
+        <input type="radio" name="q2" value="wrong"> Grow like humans<br>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question">
+        <p><b>3. Who proposed the question “Can machines think?”</b></p>
+        <input type="radio" name="q3" value="correct"> Alan Turing<br>
+        <input type="radio" name="q3" value="wrong"> Isaac Newton<br>
+        <input type="radio" name="q3" value="wrong"> Albert Einstein<br>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question">
+        <p><b>4. Which of the following is an example of AI?</b></p>
+        <input type="radio" name="q4" value="correct"> Siri / Alexa<br>
+        <input type="radio" name="q4" value="wrong"> Ceiling fan<br>
+        <input type="radio" name="q4" value="wrong"> Calculator<br>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question">
+        <p><b>5. “Artificial” means:</b></p>
+        <input type="radio" name="q5" value="correct"> Man-made<br>
+        <input type="radio" name="q5" value="wrong"> Natural<br>
+        <input type="radio" name="q5" value="wrong"> Expensive<br>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question">
+        <p><b>6. Intelligence refers to:</b></p>
+        <input type="radio" name="q6" value="correct"> Ability to understand and learn<br>
+        <input type="radio" name="q6" value="wrong"> Ability to lift heavy objects<br>
+        <input type="radio" name="q6" value="wrong"> Ability to speak loudly<br>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question">
+        <p><b>7. Machine Learning helps computers:</b></p>
+        <input type="radio" name="q7" value="correct"> Learn from data<br>
+        <input type="radio" name="q7" value="wrong"> Learn from water<br>
+        <input type="radio" name="q7" value="wrong"> Learn from sunlight<br>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question">
+        <p><b>8. Deep Learning uses:</b></p>
+        <input type="radio" name="q8" value="correct"> Neural networks<br>
+        <input type="radio" name="q8" value="wrong"> Thermometers<br>
+        <input type="radio" name="q8" value="wrong"> Magnets<br>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question">
+        <p><b>9. NLP helps computers understand:</b></p>
+        <input type="radio" name="q9" value="correct"> Human language<br>
+        <input type="radio" name="q9" value="wrong"> Plant growth<br>
+        <input type="radio" name="q9" value="wrong"> Animal sounds<br>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question">
+        <p><b>10. Computer vision deals with:</b></p>
+        <input type="radio" name="q10" value="correct"> Images and videos<br>
+        <input type="radio" name="q10" value="wrong"> Smell and taste<br>
+        <input type="radio" name="q10" value="wrong"> Rocks and minerals<br>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question">
+        <p><b>11. Which is an example of Narrow AI?</b></p>
+        <input type="radio" name="q11" value="correct"> Chatbots<br>
+        <input type="radio" name="q11" value="wrong"> Human brain<br>
+        <input type="radio" name="q11" value="wrong"> Universe<br>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question">
+        <p><b>12. General AI can:</b></p>
+        <input type="radio" name="q12" value="correct"> Learn and perform any task like humans<br>
+        <input type="radio" name="q12" value="wrong"> Only lift objects<br>
+        <input type="radio" name="q12" value="wrong"> Only calculate numbers<br>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question">
+        <p><b>13. Super AI is expected to:</b></p>
+        <input type="radio" name="q13" value="correct"> Surpass human intelligence<br>
+        <input type="radio" name="q13" value="wrong"> Work slower than humans<br>
+        <input type="radio" name="q13" value="wrong"> Be weaker than humans<br>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question">
+        <p><b>14. Reactive machines have:</b></p>
+        <input type="radio" name="q14" value="correct"> No memory<br>
+        <input type="radio" name="q14" value="wrong"> Unlimited memory<br>
+        <input type="radio" name="q14" value="wrong"> Emotions<br>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question">
+        <p><b>15. Limited memory AI is used in:</b></p>
+        <input type="radio" name="q15" value="correct"> Self-driving cars<br>
+        <input type="radio" name="q15" value="wrong"> Clocks<br>
+        <input type="radio" name="q15" value="wrong"> Books<br>
+    </div>
+
+    <!-- Q16 -->
+    <div class="question">
+        <p><b>16. Theory of mind AI deals with:</b></p>
+        <input type="radio" name="q16" value="correct"> Understanding human emotions<br>
+        <input type="radio" name="q16" value="wrong"> Understanding planets<br>
+        <input type="radio" name="q16" value="wrong"> Understanding animals<br>
+    </div>
+
+    <!-- Q17 -->
+    <div class="question">
+        <p><b>17. AI applications in healthcare include:</b></p>
+        <input type="radio" name="q17" value="correct"> Disease detection<br>
+        <input type="radio" name="q17" value="wrong"> Mixing paints<br>
+        <input type="radio" name="q17" value="wrong"> Cooking food<br>
+    </div>
+
+    <!-- Q18 -->
+    <div class="question">
+        <p><b>18. AI helps in education by:</b></p>
+        <input type="radio" name="q18" value="correct"> Personalized learning and smart classrooms<br>
+        <input type="radio" name="q18" value="wrong"> Breaking books<br>
+        <input type="radio" name="q18" value="wrong"> Removing teachers<br>
+    </div>
+
+    <!-- Q19 -->
+    <div class="question">
+        <p><b>19. Recommendation systems (YouTube/Netflix) use:</b></p>
+        <input type="radio" name="q19" value="correct"> AI algorithms<br>
+        <input type="radio" name="q19" value="wrong"> Manual guessing<br>
+        <input type="radio" name="q19" value="wrong"> Random selection<br>
+    </div>
+
+    <!-- Q20 -->
+    <div class="question">
+        <p><b>20. Which is an advantage of AI?</b></p>
+        <input type="radio" name="q20" value="correct"> 24×7 availability<br>
+        <input type="radio" name="q20" value="wrong"> Slow processing<br>
+        <input type="radio" name="q20" value="wrong"> More errors<br>
+    </div>
+
+    <!-- Q21 -->
+    <div class="question">
+        <p><b>21. Data privacy is:</b></p>
+        <input type="radio" name="q21" value="correct"> A major challenge in AI<br>
+        <input type="radio" name="q21" value="wrong"> An advantage of AI<br>
+        <input type="radio" name="q21" value="wrong"> Not related to AI<br>
+    </div>
+
+    <!-- Q22 -->
+    <div class="question">
+        <p><b>22. Bias in AI means:</b></p>
+        <input type="radio" name="q22" value="correct"> AI makes unfair decisions<br>
+        <input type="radio" name="q22" value="wrong"> AI becomes slow<br>
+        <input type="radio" name="q22" value="wrong"> AI stops working<br>
+    </div>
+
+    <!-- Q23 -->
+    <div class="question">
+        <p><b>23. Job loss due to automation is:</b></p>
+        <input type="radio" name="q23" value="correct"> A challenge of AI<br>
+        <input type="radio" name="q23" value="wrong"> An advantage<br>
+        <input type="radio" name="q23" value="wrong"> Not related<br>
+    </div>
+
+    <!-- Q24 -->
+    <div class="question">
+        <p><b>24. AI lacks ______.</b></p>
+        <input type="radio" name="q24" value="correct"> Human emotions<br>
+        <input type="radio" name="q24" value="wrong"> Electricity<br>
+        <input type="radio" name="q24" value="wrong"> Memory<br>
+    </div>
+
+    <!-- Q25 -->
+    <div class="question">
+        <p><b>25. Smart classroom systems can:</b></p>
+        <input type="radio" name="q25" value="correct"> Record lectures and generate notes<br>
+        <input type="radio" name="q25" value="wrong"> Wash clothes<br>
+        <input type="radio" name="q25" value="wrong"> Play games automatically<br>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">Submit</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+<script>
+function checkAnswers() {
+    let score = 0;
+    for (let i = 1; i <= 25; i++) {
+        const ans = document.querySelector('input[name="q' + i + '"]:checked');
+        if (ans && ans.value === "correct") {
+            score++;
+        }
+    }
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + "/25";
+}
+</script>
+
+<br>
+<a href="index.html">⬅ Back to Home</a>
+
+</body>
+</html>
